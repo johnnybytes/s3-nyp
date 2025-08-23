@@ -22,15 +22,7 @@ s3_client = boto3.client(
     aws_secret_access_key=SECRET_KEY
 )
 
-def list_buckets():
-    """List all buckets in the namespace."""
-    try:
-        response = s3_client.list_buckets()
-        logger.info("Available buckets:")
-        for bucket in response["Buckets"]:
-            logger.info(f"  - {bucket['Name']}")
-    except ClientError as e:
-        logger.error(f"Error listing buckets: {e}")
+
 
 def read_object(bucket_name, object_key):
     """Read an object from the specified bucket."""
@@ -53,9 +45,7 @@ def write_object(bucket_name, object_key, content):
         logger.error(f"Error writing object {object_key}: {e}")
 
 def main():
-    # List all buckets
-    list_buckets()
-    
+   
     # Example: Read an existing object and also download the object
     object_key = "LibECS1/test.txt"  # Replace with your object key
     read_object(BUCKET_NAME, object_key)
