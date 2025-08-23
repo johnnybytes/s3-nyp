@@ -36,24 +36,14 @@ def read_object(bucket_name, object_key):
         logger.error(f"Error reading object {object_key}: {e}")
         return None
 
-def write_object(bucket_name, object_key, content):
-    """Write content to an object in the specified bucket."""
-    try:
-        s3_client.put_object(Bucket=bucket_name, Key=object_key, Body=content)
-        logger.info(f"Successfully wrote {object_key} to bucket {bucket_name}")
-    except ClientError as e:
-        logger.error(f"Error writing object {object_key}: {e}")
 
 def main():
    
     # Example: Read an existing object and also download the object
-    object_key = "LibECS1/test.txt"  # Replace with your object key
+    object_key = "LibECS1/test.txt"  # This is the filename, i used s3 brwser to look it up
     read_object(BUCKET_NAME, object_key)
     
-    # Example: Write a new object
-    #new_object_key = "test_upload.txt"
-    #content = "Hello, this is a test file uploaded to ECS!"
-    #write_object(BUCKET_NAME, new_object_key, content)
+   
 
 if __name__ == "__main__":
     main()
