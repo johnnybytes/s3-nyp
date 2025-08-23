@@ -38,6 +38,7 @@ def read_object(bucket_name, object_key):
         response = s3_client.get_object(Bucket=bucket_name, Key=object_key)
         data = response["Body"].read().decode("utf-8")
         logger.info(f"Content of {object_key}:\n{data}")
+        s3_client.download_file(Bucket='vna', Key='LibECS1/test.txt', Filename='test.txt')
         return data
     except ClientError as e:
         logger.error(f"Error reading object {object_key}: {e}")
@@ -55,7 +56,7 @@ def main():
     # List all buckets
     list_buckets()
     
-    # Example: Read an existing object
+    # Example: Read an existing object and also download the object
     object_key = "LibECS1/test.txt"  # Replace with your object key
     read_object(BUCKET_NAME, object_key)
     
