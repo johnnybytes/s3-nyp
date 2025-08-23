@@ -8,8 +8,8 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 # ECS S3 configuration
-ECS_ENDPOINT = "https://s3.nyp.org"  # e.g., https://object.ecs.example.com
-ACCESS_KEY = "cornell_vna"  # Object user's Access Key ID
+ECS_ENDPOINT = "https://s3.nyp.org"  # e.g., This is the NYP S3 endpoint VIP 
+ACCESS_KEY = "cornell_vna"  # ECS Object user's Access Key ID
 SECRET_KEY = "xxxxxxxxxxxxxxxxxxxxxxxxxxx"  # Object user's Secret Access Key
 BUCKET_NAME = "vna"  # Target bucket
 NAMESPACE = "drt-ecs01-vna"  # ECS namespace (optional, depending on setup)
